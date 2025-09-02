@@ -1,0 +1,40 @@
+# attendance_monitor.py
+
+import csv
+from datetime import datetime
+
+FILENAME = "attendance.csv"
+
+# Ensure CSV file has headers
+def initialize_file():
+    try:
+        with open(FILENAME, "x", newline="") as file:
+            writer = csv.writer(file)
+            writer.writerow(["Name", "Date & Time"])
+    except FileExistsError:
+        pass  # File already exists, no need to recreate
+
+# Function to mark attendance
+def mark_attendance(name):
+    time_now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    with open(FILENAME, "a", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow([name, time_now])
+    print(f"✅ Attendance marked for {name} at {time_now}")
+
+# Main program
+def main():
+    initialize_file()
+    print("=== Simple Attendance Monitor ===")
+    while True:
+        student = input("Enter student name (or type 'exit' to quit): ").strip()
+        if student.lower() == "exit":
+            print("Exiting... Attendance saved to", FILENAME)
+            break
+        elif student:
+            mark_attendance(student)
+        else:
+            print("⚠️ Please enter a valid name.")
+
+if __name__ == "__main__":
+    main()
